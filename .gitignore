@@ -1,0 +1,32 @@
+# Build output and reports
+target/
+.allure/
+allure-results/
+allure-report/
+stack/
+
+# Local settings and secrets (.env.example is the committed template)
+.env
+.env.*
+!.env.example
+.secrets
+
+# Maven wrapper download
+.mvn/wrapper/maven-wrapper.jar
+
+# act (local GitHub Actions) artifacts
+.act-artifacts/
+
+# IDEs and OS files
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.DS_Store
+
+# Claude Code project notes (as in the sibling repos: they stay local)
+CLAUDE.md
+CLAUDE.local.md
+.claude/

@@ -1,0 +1,14 @@
+# Weekly version bumps for Maven dependencies and the pinned GitHub Actions (free).
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      maven:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Tag;
 
 /**
  * The case fails because the UI differs from the design, and the difference is described in
- * docs/FINDINGS.md under {@link #value()} (e.g. {@code F-01}). The test keeps asserting the
+ * docs/FINDINGS.md under {@link #value()} (e.g. {@code F-03}). The test keeps asserting the
  * design. scripts/results-summary.py reports the failure as expected and a pass as "fixed? remove
  * the marker"; {@code -DexcludedGroups=known-issue} leaves them out.
  */
@@ -17,6 +17,6 @@ import org.junit.jupiter.api.Tag;
 @Tag("known-issue")
 public @interface KnownIssue {
 
-    /** The finding's ID in docs/FINDINGS.md, e.g. {@code F-01}. */
+    /** The finding's ID in docs/FINDINGS.md, e.g. {@code F-03}. */
     String value();
 }

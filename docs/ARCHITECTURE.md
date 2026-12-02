@@ -11,7 +11,7 @@ src/test/java/com/oggmont/runlist/uitests/
 │   ├── locate/    Aria (role + accessible name → XPath)
 │   ├── wait/      Eventually (Awaitility: eventually / stays)
 │   ├── a11y/      Axe (axe-core)
-│   └── tags/      @Happy @P1 @Area.Auth @Intercept @Mock @Phone @KnownIssue("F-01") …
+│   └── tags/      @Happy @P1 @Area.Auth @Intercept @Mock @Phone @KnownIssue("F-03") …
 ├── pages/         Page objects: LoginPage, SignupPage, HomePage, SongsPage, DiscoverPage, PlaylistPage,
 │   │              ProfilePage, NotFoundPage (+ Component, Page bases)
 │   └── components/ Header, GuestHeader, TabBar, Toast, States, SongTable, CardList, AddMenu,

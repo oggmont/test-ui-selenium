@@ -8,6 +8,8 @@ Where the UI build differs from [UI-Test-Design.md](https://github.com/oggmont/d
 |---|---|---|---|
 | [F-03](#f-03-a-rename-under-an-open-edit-dialog-isnt-detected) | UT-EDIT-01-P1 | Edit details (design vs. API) | no "changed while you were editing" message; the save goes through |
 
+<a id="F-03"></a>
+
 ## F-03 A rename under an open Edit dialog isn't detected
 
 **Design** (UT-EDIT-01-P1): with `Edit details` open, the playlist is renamed through the API (`rename(P, "Renamed {run}")`, a `PATCH`); `Save` then shows `This playlist changed while you were editing. Check the details and save again.`, reloads the name and waits for a change.

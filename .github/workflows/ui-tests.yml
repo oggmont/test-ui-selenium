@@ -127,11 +127,11 @@ jobs:
           DB_PASSWORD=music
           SERVER_PORT=8081
           APP_JWT_SECRET=$(openssl rand -base64 48)
-          APP_ADMIN_USERNAME=oscargm
+          APP_ADMIN_USERNAME=admin
           APP_ADMIN_PASSWORD=$admin_password
           ENV
           {
-            echo "APP_ADMIN_USERNAME=oscargm"
+            echo "APP_ADMIN_USERNAME=admin"
             echo "APP_ADMIN_PASSWORD=$admin_password"
           } >> "$GITHUB_ENV"
 

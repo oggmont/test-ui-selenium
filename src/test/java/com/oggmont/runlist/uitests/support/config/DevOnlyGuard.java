@@ -7,7 +7,7 @@ import java.util.Set;
 /**
  * Refuses to run the suite against anything but the local dev stack (UI-Test-Design.md §3).
  *
- * <p>prod (GCP project runlist-514701, Cloud Run) is on the free tier and holds real data. The suite
+ * <p>The deployed environment (prod) is on a free tier and holds real data. The suite
  * creates and deletes users and playlists, so it must never reach it. There is deliberately no
  * switch to turn this off: a host that isn't this machine or the local Docker network is refused.
  */

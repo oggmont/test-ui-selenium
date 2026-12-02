@@ -23,36 +23,16 @@ public final class Axe {
 
     /** The serious and critical violations on the page now, each as "impact id: help → targets". Also attached to the report. */
     public static List<String> seriousViolations(Browser browser, String label) {
-        return seriousViolations(browser, label, false);
-    }
-
-    /**
-     * As {@link #seriousViolations(Browser, String)}; with {@code exceptAvatarContrast}, the
-     * {@code color-contrast} findings on avatars are left out and attached separately as F-05
-     * (docs/FINDINGS.md): whether they show depends on the run's random usernames, so a case
-     * can't fail on them reliably.
-     */
-    public static List<String> seriousViolations(Browser browser, String label, boolean exceptAvatarContrast) {
         Results results = new AxeBuilder().analyze(browser.driver());
-        List<Rule> serious = results.getViolations().stream().filter(rule -> BLOCKING.contains(rule.getImpact())).toList();
-        if (exceptAvatarContrast) {
-            List<String> f05 = serious.stream().filter(Axe::onlyAvatarContrast).map(Axe::describe).toList();
-            if (!f05.isEmpty()) {
-                Allure.attachment("F-05 avatar contrast (not failed: depends on the usernames)", "text/plain",
-                        String.join("\n", f05), AttachmentOptions.withFileExtension("txt"));
-            }
-            serious = serious.stream().filter(rule -> !onlyAvatarContrast(rule)).toList();
-        }
-        List<String> found = serious.stream().map(Axe::describe).toList();
+        List<String> found = results.getViolations()
+                .stream()
+                .filter(rule -> BLOCKING.contains(rule.getImpact()))
+                .map(Axe::describe)
+                .toList();
         if (!found.isEmpty()) {
             Allure.attachment("axe " + label, "text/plain", String.join("\n", found), AttachmentOptions.withFileExtension("txt"));
         }
         return found;
-    }
-
-    private static boolean onlyAvatarContrast(Rule rule) {
-        return rule.getId().equals("color-contrast")
-                && rule.getNodes().stream().allMatch(n -> String.valueOf(n.getHtml()).contains("data-testid=\"avatar\""));
     }
 
     private static String describe(Rule rule) {

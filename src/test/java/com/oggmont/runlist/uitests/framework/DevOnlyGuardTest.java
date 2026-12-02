@@ -22,7 +22,7 @@ class DevOnlyGuardTest {
     }
 
     @ParameterizedTest(name = "refuses {0}")
-    @ValueSource(strings = {"https://runlist-ui-894040023319.us-central1.run.app", "https://example.com",
+    @ValueSource(strings = {"https://runlist-ui-123456789012.us-central1.run.app", "https://example.com",
         "http://localhost.evil.com:5173", "ftp://localhost/x", "http://user:pw@localhost:5173", "not a url"})
     void refusesEverythingElse(String url) {
         assertThatThrownBy(() -> DevOnlyGuard.requireDev("UI_URL", url))

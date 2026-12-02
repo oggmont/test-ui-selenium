@@ -16,7 +16,8 @@ public final class Header extends Component {
 
     private static final By NAV = Aria.navigation("Main");
     private static final By NEW_PLAYLIST = Aria.button("New playlist");
-    private static final By ACCOUNT_MENU = Aria.button("Account menu");
+    // "Account menu, AG": the name also holds the initials the button shows (UI-Design.md D-17).
+    private static final By ACCOUNT_MENU = Aria.buttonStarting("Account menu");
     private static final By MENU_LABEL = Aria.testId("account-menu-label");
 
     public Header(Browser browser) {

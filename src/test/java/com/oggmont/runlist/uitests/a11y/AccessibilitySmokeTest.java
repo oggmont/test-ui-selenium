@@ -18,7 +18,6 @@ import com.oggmont.runlist.uitests.support.api.TestUser;
 import com.oggmont.runlist.uitests.support.junit.UiTest;
 import com.oggmont.runlist.uitests.support.tags.Area;
 import com.oggmont.runlist.uitests.support.tags.Happy;
-import com.oggmont.runlist.uitests.support.tags.KnownIssue;
 import com.oggmont.runlist.uitests.support.tags.P3;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
@@ -43,10 +42,9 @@ class AccessibilitySmokeTest extends UiTest {
         assertThat(violations).as(String.join("\n", violations)).isEmpty();
     }
 
-    /** Signed in, the header's Account menu button fails label-in-name (F-04); avatar colors may fail contrast (F-05). */
     @ParameterizedTest(name = "UT-A11Y-01-H1 No serious violations [{0}]")
     @EnumSource(value = Screens.class, mode = EnumSource.Mode.EXCLUDE, names = {"LOGIN", "SIGNUP"})
-    @Happy @P3 @KnownIssue("F-04")
+    @Happy @P3
     @DisplayName("UT-A11Y-01-H1 No serious violations")
     void noSeriousViolationsSignedIn(Screens screen) {
         screen.open(browser, data, fresh);
@@ -89,8 +87,7 @@ class AccessibilitySmokeTest extends UiTest {
         // Let the open animation finish before axe measures contrast.
         browser.waitUntil(d -> Boolean.TRUE.equals(browser.script(
                 "return document.getAnimations().every((a) => a.playState !== 'running')")));
-        // F-05 (avatar contrast) depends on the run's random usernames: reported, not failed here.
-        List<String> violations = Axe.seriousViolations(browser, dialog, true);
+        List<String> violations = Axe.seriousViolations(browser, dialog);
         assertThat(violations).as(String.join("\n", violations)).isEmpty();
     }
 
@@ -107,7 +104,7 @@ class AccessibilitySmokeTest extends UiTest {
         });
     }
 
-    @Test @Happy @P3 @KnownIssue("F-06")
+    @Test @Happy @P3
     @DisplayName("UT-A11Y-01-H3 Dialogs trap and return focus")
     void dialogsTrapAndReturnFocus() {
         browser.signInAs(fresh.user(), "/");

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Prints a JAVA_HOME with JDK 21 or newer, for the Makefile. Order: $JAVA_HOME, macOS java_home,
-# JDKs under ~/.jdks (where the owner keeps Temurin 25), then whatever `java` is on the PATH.
+# JDKs under ~/.jdks (where IntelliJ IDEA downloads them), then whatever `java` is on the PATH.
 set -euo pipefail
 
 major() { "$1/bin/java" -XshowSettings:properties -version 2>&1 | awk -F'= ' '/java.specification.version/ {print $2}' | cut -d. -f1; }

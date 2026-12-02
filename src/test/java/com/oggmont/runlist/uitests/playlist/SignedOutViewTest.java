@@ -10,7 +10,6 @@ import com.oggmont.runlist.uitests.support.api.TestUser;
 import com.oggmont.runlist.uitests.support.junit.UiTest;
 import com.oggmont.runlist.uitests.support.tags.Area;
 import com.oggmont.runlist.uitests.support.tags.Happy;
-import com.oggmont.runlist.uitests.support.tags.KnownIssue;
 import com.oggmont.runlist.uitests.support.tags.NotFound;
 import com.oggmont.runlist.uitests.support.tags.P1;
 import com.oggmont.runlist.uitests.support.tags.P2;
@@ -66,7 +65,7 @@ class SignedOutViewTest extends UiTest {
         assertThat(prompt.hasLink("Log in")).isTrue();
     }
 
-    @Test @Unauth @P2 @KnownIssue("F-02")
+    @Test @Unauth @P2
     @DisplayName("UT-PL-03-U2 Log in comes back here")
     void logInComesBackHere() {
         TestUser me = fresh.user();

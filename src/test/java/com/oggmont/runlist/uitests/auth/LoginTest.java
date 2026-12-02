@@ -15,7 +15,6 @@ import com.oggmont.runlist.uitests.support.tags.Failure;
 import com.oggmont.runlist.uitests.support.tags.Happy;
 import com.oggmont.runlist.uitests.support.tags.Intercept;
 import com.oggmont.runlist.uitests.support.tags.Invalid;
-import com.oggmont.runlist.uitests.support.tags.KnownIssue;
 import com.oggmont.runlist.uitests.support.tags.Limit;
 import com.oggmont.runlist.uitests.support.tags.P1;
 import com.oggmont.runlist.uitests.support.tags.P2;
@@ -125,7 +124,7 @@ class LoginTest extends UiTest {
         assertThat(login.usernameAttribute("spellcheck")).isEqualTo("false");
     }
 
-    @Test @Empty @P2 @KnownIssue("F-01")
+    @Test @Empty @P2
     @DisplayName("UT-AUTH-01-E1 Both empty")
     void bothEmpty() {
         LoginPage login = new LoginPage(browser).open();
